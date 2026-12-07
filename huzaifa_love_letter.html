@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Letter for Huzaifa</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px 14px; color:#593d43;
+    font-family:Georgia,'Times New Roman',serif;
+    background:radial-gradient(circle at top,#fff8f2 0,#f8e9e8 48%,#eedcdd 100%);
+  }
+  .wrap{width:min(100%,520px); text-align:center}
+  .eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ad7b83}
+  h1{font-size:clamp(29px,7vw,42px);font-weight:normal;margin:12px 0 8px;color:#754d56}
+  .intro{font-size:15px;line-height:1.7;color:#98777b;margin:0 auto 28px;max-width:340px}
+  .envelope-area{position:relative;height:260px;display:flex;align-items:center;justify-content:center}
+  .envelope{
+    position:relative;width:min(88vw,370px);height:220px;cursor:pointer;border:0;background:transparent;
+    filter:drop-shadow(0 15px 18px rgba(119,75,83,.16));padding:0;
+    transition:transform .3s ease;
+  }
+  .envelope:hover{transform:translateY(-5px)}
+  .back{position:absolute;inset:0;background:#d9aeb2;border-radius:9px}
+  .paper{
+    position:absolute;left:8%;width:84%;height:88%;top:2%;background:#fffaf3;border-radius:5px;
+    display:flex;align-items:flex-start;justify-content:center;padding:25px 12px;color:#a36e76;
+    font-size:17px;transition:transform .8s ease;z-index:2;box-shadow:0 2px 8px #a77c7c22;
+  }
+  .front{
+    position:absolute;inset:0;z-index:3;border-radius:8px;overflow:hidden;
+    background:linear-gradient(145deg,#e8c2c4,#d9a9b0);
+    clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);
+  }
+  .flap{
+    position:absolute;inset:0;z-index:4;background:#edcdd0;
+    clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s ease;
+  }
+  .seal{
+    position:absolute;z-index:5;left:50%;top:57%;transform:translate(-50%,-50%);
+    width:48px;height:48px;border-radius:50%;background:#a75f70;color:#fff7f2;
+    display:grid;place-items:center;font-size:22px;box-shadow:0 3px 9px #8c4b5b44;
+  }
+  .hint{font:12px Arial,sans-serif;letter-spacing:1.5px;color:#a77980;margin-top:5px}
+  .letter{
+    display:none;text-align:left;background:rgba(255,252,247,.96);border:1px solid #ead6d2;
+    border-radius:15px;padding:clamp(22px,6vw,36px);box-shadow:0 14px 38px #8d5d641c;
+    animation:appear .8s ease both;
+  }
+  .letter.show{display:block}
+  @keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .letter h2{text-align:center;font-size:25px;font-weight:normal;color:#995e6b;margin:0 0 22px}
+  .letter p{font-size:16px;line-height:1.9;margin:0 0 15px;color:#634b4e}
+  .letter .sign{text-align:center;color:#a66b78;margin:24px 0 0;font-style:italic}
+  .closing{text-align:center;font-size:18px;color:#a45f70;margin-top:18px}
+  .again{display:none;margin:20px auto 0;border:1px solid #d6aeb3;background:#fff8f4;color:#93616a;
+    padding:10px 18px;border-radius:30px;cursor:pointer}
+  .again.show{display:block}
+  .tiny{font:11px Arial,sans-serif;color:#b28d91;margin-top:24px;letter-spacing:.5px}
+  .heart{position:fixed;color:#d99da7;opacity:.4;pointer-events:none;font-size:16px}
+</style>
+</head>
+<body>
+<div class="heart" style="top:12%;left:9%">♡</div><div class="heart" style="top:24%;right:10%;font-size:23px">♡</div>
+<div class="heart" style="bottom:14%;left:13%;font-size:22px">♡</div><div class="heart" style="bottom:20%;right:9%">♡</div>
+<main class="wrap">
+  <div class="eyebrow">A little something from the heart</div>
+  <h1>For Huzaifa ♡</h1>
+  <p class="intro">Kuch baatein hain jo shayad saamne kehna mushkil ho… is liye ek chhota sa letter.</p>
+  <section id="envelopeArea">
+    <div class="envelope-area">
+      <button class="envelope" id="openBtn" aria-label="Open the letter">
+        <div class="back"></div>
+        <div class="paper">A little letter<br>just for you…</div>
+        <div class="front"></div><div class="flap" id="flap"></div>
+        <div class="seal">♡</div>
+      </button>
+    </div>
+    <div class="hint">TAP THE ENVELOPE TO OPEN</div>
+  </section>
+  <article class="letter" id="letter">
+    <h2>Dear Huzaifa, ♡</h2>
+    <p>Kabhi kabhi sochti hoon ke kuch log hamari zindagi mein kitni khamoshi se aate hain, lekin phir dheere dheere itne khaas ban jaate hain ke unke baghair kuch imagine karna bhi mushkil lagta hai.</p>
+    <p>Huzaifa, shayad main har baar apni feelings ko words mein explain na kar sakoon, lekin ek baat zaroor kehna chahti hoon: tum mere liye bohot special ho.</p>
+    <p>Main nahi jaanti future mein kya likha hai, zindagi humein kahan le kar jayegi, lekin meri ek khwahish hai ke agar kabhi hum saath apni zindagi ka safar shuru karein, toh woh safar mohabbat, izzat, understanding aur dher saari khushiyon se bhara ho.</p>
+    <p>Main chahti hoon ke hum ek doosre ke liye sirf achhe waqt ki khushi nahi, balkay mushkil waqt ka sukoon bhi banein.</p>
+    <p>Mujhe perfect love story nahi chahiye. Mujhe bas ek aisa rishta chahiye jahan hum ek doosre ko samjhein, chhoti chhoti baaton par hansein, naraz hon toh mana lein aur har guzarte din ke saath ek doosre ke aur kareeb aate jaayein.</p>
+    <p>Aur agar kabhi tumhein lage ke tum mere liye kitne important ho, toh bas ye letter dobara parh lena.</p>
+    <p class="closing">Maybe I don't have the perfect words,<br>but I have a heart full of duas for you. ♡</p>
+    <p class="sign">With lots of duas &amp; warmth,<br>Someone who thinks you're special</p>
+  </article>
+  <button class="again" id="againBtn">Read it again ♡</button>
+  <div class="tiny">MADE WITH CARE · JUST FOR YOU</div>
+</main>
+<script>
+const openBtn=document.getElementById('openBtn');
+const flap=document.getElementById('flap');
+const letter=document.getElementById('letter');
+const area=document.getElementById('envelopeArea');
+const again=document.getElementById('againBtn');
+openBtn.addEventListener('click',()=>{
+  flap.style.transform='rotateX(180deg)';
+  openBtn.style.pointerEvents='none';
+  setTimeout(()=>{area.style.display='none';letter.classList.add('show');again.classList.add('show');},550);
+});
+again.addEventListener('click',()=>{
+  letter.classList.remove('show');again.classList.remove('show');
+  area.style.display='block';flap.style.transform='';openBtn.style.pointerEvents='auto';
+});
+</script>
+</body>
+</html>
